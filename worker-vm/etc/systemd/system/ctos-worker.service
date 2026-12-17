@@ -1,0 +1,17 @@
+[Unit]
+Description=Blume ctOS Compute Node
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/blume/worker
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 0.0.0.0 --port 8001 --log-level info
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
